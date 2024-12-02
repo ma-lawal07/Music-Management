@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ object.title }} - Album Details</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <a href="{% url 'login' %}" class="login-button">Login</a>
+    </header>
+    <div class="content-container">
+        <div class="album-info-container">
+            <h1>{{ object.title }} by {{ object.artist }}</h1>
+            <img src="{{ object.cover_image.url }}" alt="{{ object.title }} cover" class="album-cover">
+            <p><strong>Description:</strong> {{ short_description }}</p>
+            <p><strong>Price:</strong> £{{ object.price }} for {{ object.get_format_display }}</p>
+            <p><strong>Release Year:</strong> {{ release_year }}</p>
+            <p><strong>Total Playtime:</strong> {{ total_playtime }} seconds</p>
+        </div>
+        <div class="tracklist-container">
+            <h2>Tracklist</h2>
+            <ol>
+                {% for track in tracklist %}
+                    <li>{{ track.title }} - {{ track.length }} seconds</li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

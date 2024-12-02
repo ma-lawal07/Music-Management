@@ -1,0 +1,23 @@
+/* Breadcrumbs.css */
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    font-size: 0.9em;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.breadcrumbs a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumbs .separator {
+    margin: 0 5px;
+    color: #666;
+}

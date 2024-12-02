@@ -12,7 +12,10 @@ SECRET_KEY = 'django-insecure-session-key'
 
 # For our React SPA, we will explicitly allow unauthenticated users
 REST_FRAMEWORK = {
-    'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny']}
+    'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
+    'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework.authentication.SessionAuthentication',
+                                       'rest_framework.authentication.TokenAuthentication',]
+    }
 
 INSTALLED_APPS = [
     'django.contrib.admin',

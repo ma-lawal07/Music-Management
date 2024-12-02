@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Album Form</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <a href="{% url 'login' %}" class="login-button">Login</a>
+    </header>
+    <div class="form-container">
+        <h1>{% if form.instance.pk %}Edit Album{% else %}Add Album{% endif %}</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_title">Title:</label>
+                {{ form.title }}
+            </div>
+            <div class="form-group">
+                <label for="id_cover_image">Cover Image:</label>
+                {{ form.cover_image }}
+            </div>
+            <div class="form-group">
+                <label for="id_description">Description:</label>
+                {{ form.description }}
+            </div>
+            <div class="form-group">
+                <label for="id_artist">Artist:</label>
+                {{ form.artist }}
+            </div>
+            <div class="form-group">
+                <label for="id_price">Price:</label>
+                {{ form.price }}
+            </div>
+            <div class="form-group">
+                <label for="id_format">Format:</label>
+                {{ form.format }}
+            </div>
+            <div class="form-group">
+                <label for="id_release_date">Release Date:</label>
+                {{ form.release_date }}
+            </div>
+            {% if form.instance.pk %}
+            <div class="form-group">
+                <label>Tracks:</label>
+                <ol>
+                    {% for track in form.instance.tracks.all %}
+                        <li>{{ track.title }} ({{ track.position }})</li>
+                    {% endfor %}
+                </ol>
+            </div>
+            {% endif %}
+            <button type="submit">Save</button>
+        </form>
+    </div>
+</body>
+</html>

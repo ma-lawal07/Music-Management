@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Album List</h1>
+        <ul>
+            {% for album in albums %}
+            <li>
+                <h2>{{ album.title }}</h2>3
+                <p><strong>Artist:</strong> {{ album.artist }}</p>
+                <p><strong>Release Date:</strong> {{ album.release_date }}</p>
+                <p><strong>Description:</strong> {{ album.description }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
