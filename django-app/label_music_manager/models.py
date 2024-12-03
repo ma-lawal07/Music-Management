@@ -25,7 +25,7 @@ class Albums(models.Model):
         if value > date.today() + timedelta(days=3*365):
             raise ValidationError('Release date cannot be more than three years in the future.')
 
-    cover_image = models.ImageField(blank=True, null=True, default='django-app/media/no_cover.jpg')
+    cover_image = models.ImageField(upload_to='media',blank=True, null=True, default='no_cover.jpg')
     title = models.CharField(max_length=64, unique=True) #Title of the album
     description = models.TextField(blank=True, null=True) # Description of the album
     artist = models.CharField(max_length=100,null=False, blank=False) # Artist of the album

@@ -1,58 +1,84 @@
 /* style.css */
 /* static/css/style.css */
+
+/* General Styles */
 body {
     font-family: Arial, sans-serif;
 }
 
+/* Header Styles */
 header {
-    text-align: right;
+    display: flex;
+    justify-content: flex-end;
     padding: 10px 20px;
     background-color: #f5f5f5;
 }
 
-.login-button {
-    text-decoration: none;
-    color: #fff;
-    background-color: #007bff;
-    padding: 10px 20px;
-    border-radius: 5px;
-}
-
-.content-container {
+.user-info {
     display: flex;
-    justify-content: space-between;
-    margin: 20px auto;
-    max-width: 1200px;
+    align-items: center;
+    gap: 10px;
 }
 
-.album-info-container, .tracklist-container {
-    width: 48%;
-    padding: 20px;
+.login-button,
+.logout-button {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Album List Styles */
+.album-container {
+    display: flex;
     border: 1px solid #ccc;
     border-radius: 5px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 600px;
     background-color: #f9f9f9;
 }
 
-.album-cover {
-    width: 100%;
-    max-width: 300px;
-    margin-bottom: 20px;
+.album-cover img {
+    max-width: 100px;
+    max-height: 100px;
+    margin-right: 20px;
 }
 
-h1, h2 {
-    font-size: 1.5em;
+.album-details h2 {
+    margin-top: 0;
 }
 
-p {
-    font-size: 1.2em;
-    margin-bottom: 1em;
+.album-details p {
+    margin: 5px 0;
 }
 
-ol {
-    font-size: 1.2em;
+.action-buttons .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 10px 5px;
+    text-decoration: none;
+    border-radius: 5px;
+    color: #fff;
+}
+
+.btn-edit {
+    background-color: #007bff;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+}
+
+/* Tracklist Styles */
+.tracklist ul {
     padding-left: 20px;
 }
 
+/* Album Form Styles */
 .form-container {
     width: 50%;
     margin: 20px auto;
@@ -63,7 +89,7 @@ ol {
 }
 
 .form-group {
-     margin-bottom: 1em;
+    margin-bottom: 1em;
 }
 
 label {
@@ -90,4 +116,53 @@ button {
 
 button:hover {
     background-color: #0056b3;
+}
+
+/* Delete Confirmation Styles */
+.confirm-delete-container {
+    text-align: center;
+    margin: 50px auto;
+    padding: 20px;
+    max-width: 500px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.confirm-delete-container h1 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.confirm-delete-container form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.confirm-delete-container .btn-delete {
+    background-color: #dc3545;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.confirm-delete-container .btn-cancel {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Footer Styles */
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
 }

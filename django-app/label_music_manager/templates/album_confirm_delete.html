@@ -2,19 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Confirm Deletion{% endblock %}</title>
+    <title>Delete Album Confirmation</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <div class="container">
-        <h1>{% block title %}Are you sure you want to delete "{{ object.title }}"?{% endblock %}</h1>
+    <header>
+        <div class="user-info">
+            <span>Jenny L (employee-editor)</span>
+            <a href="{% url 'logout' %}" class="logout-button">Logout</a>
+        </div>
+    </header>
+    <div class="confirm-delete-container">
+        <h1>Do you really want to delete the album?</h1>
         <form method="post">
             {% csrf_token %}
-            <button type="submit" class="btn btn-danger">Yes, delete</button>
-            <a href="{% url 'album_list' %}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn-delete">Delete {{ album.title }}</button>
+            <a href="{% url 'album_detail' album.pk %}" class="btn-cancel">Cancel</a>
         </form>
     </div>
+    <footer>MyMusicMaestro 2024</footer>
 </body>
 </html>
