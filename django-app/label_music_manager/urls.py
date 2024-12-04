@@ -9,6 +9,9 @@ from .views import (
     AlbumUpdateView,
     AlbumDeleteView,
     HomePageView,
+)
+
+from .api_views import (
     AlbumListCreateAPIView,
     AlbumDetailAPIView,
     SongListCreateAPIView,
@@ -16,7 +19,6 @@ from .views import (
     AlbumTrackListView,
     AlbumTrackDetailAPIView,
     ListApiEndpoints,
-    RegisterView
 )
 
 urlpatterns = [
@@ -26,7 +28,6 @@ urlpatterns = [
     path('', HomePageView.as_view(), name='home'),
     path('accounts/login/', CustomLoginView.as_view(), name='login'),
     path('accounts/logout/', CustomLogoutView.as_view(), name='logout'),
-    path('accounts/register/', RegisterView.as_view(), name='register'),
     path('albums/', AlbumListView.as_view(), name='album_list'),
     path('albums/<int:pk>/', AlbumDetailView.as_view(), name='album_detail'),
     path('albums/new/', AlbumCreateView.as_view(), name='album_create'),

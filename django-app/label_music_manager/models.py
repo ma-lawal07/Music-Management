@@ -13,6 +13,9 @@ class Songs(models.Model):
     title = models.CharField(max_length=64, unique=True)
     length = models.PositiveIntegerField(validators=[MinValueValidator(10)])
 
+    def __str__(self):
+        return self.title
+
 # Model for Albums
 class Albums(models.Model):
 

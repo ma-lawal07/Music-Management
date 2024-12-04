@@ -3,7 +3,7 @@
 
 from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
-from django.views import generic
+from django.views import generic, View
 from django.urls import reverse_lazy, reverse
 from django.contrib import messages
 from .models import Albums, Songs, MusicManagerUser, AlbumTrackList
@@ -14,12 +14,7 @@ from django.contrib.auth import login, authenticate
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import render, redirect
-from rest_framework import generics
 from rest_framework.response import Response
-from rest_framework.views import APIView
-from .serializers import AlbumSerializer, SongSerializer, AlbumTrackListSerializer
-from rest_framework.permissions import AllowAny
-from .forms import UserRegistrationForm
 
 class HomePageView(LoginRequiredMixin, generic.ListView):
     model = Albums
@@ -69,12 +64,19 @@ class AlbumCreateView(LoginRequiredMixin, SuccessMessageMixin, generic.edit.Crea
     template_name = 'album_form.html' # Specify your template name here
     success_message = _('Album created successfully.')
 
+    def dispatch(self, request, *args, **kwargs):
+        user = request.user
+        if not user.groups.filter(name='editor').exists() and not user.is_superuser:
+            return HttpResponseForbidden('You are not allowed to create a new album.')
+        return super().dispatch(request, *args, **kwargs)
+
+
     def form_valid(self, form):
         self.object = form.save()
         return super().form_valid(form)
 
     def get_success_url(self):
-        return reverse_lazy('')
+        return reverse_lazy('home')
 
 
 
@@ -155,75 +157,5 @@ class CustomLogoutView(LogoutView):
     def get(self, request, *args, **kwargs):
         return self.post(request, *args, **kwargs)
 
-class AlbumListCreateAPIView(generics.ListCreateAPIView):
-    queryset = Albums.objects.all()
-    serializer_class = AlbumSerializer
-    permission_classes = [AllowAny]
-
-    def perform_create(self, serializer):
-        serializer.save()
-
-class AlbumDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Albums.objects.all()
-    serializer_class = AlbumSerializer
-    permission_classes = [AllowAny]
-
-class SongListCreateAPIView(generics.ListCreateAPIView):
-    queryset = Songs.objects.all()
-    serializer_class = SongSerializer
-
-class SongDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Songs.objects.all()
-    serializer_class = SongSerializer
-
-class AlbumTrackListView(generics.ListCreateAPIView):
-    queryset = AlbumTrackList.objects.all()
-    serializer_class = AlbumTrackListSerializer
-
-class AlbumTrackDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = AlbumTrackList.objects.all()
-    serializer_class = AlbumTrackListSerializer
-
-class RegisterView(generic.CreateView):
-    model = MusicManagerUser
-    form_class = UserRegistrationForm
-    template_name = 'registration/register.html'
-    success_url = reverse_lazy('login')
-
-    def form_valid(self, form):
-        user = form.save()
-        login(self.request, user)
-        return redirect(self.success_url)
-
-    def get(self, request):
-         form = UserRegistrationForm()
-         return render(request, 'registration/register.html', {'form': form})
-
-    def post(self, request):
-        form = UserRegistrationForm(request.POST)
-        if form.is_valid():
-            user = form.save()
-            login(request, user)
-            return redirect('home') # Redirect to a desired page after registration
-        return render(request, 'registration/register.html', {'form': form})
 
 
-class ListApiEndpoints(APIView):
-    permission_classes = [AllowAny]
-
-    def get(self, request, *args, **kwargs):
-        data = {
-            'albums': {
-                'list_create': reverse_lazy('album-list-create-api'),
-                'detail': reverse_lazy('album-detail-api', kwargs={'pk': 1}).replace('/1/', '/<int:pk>/')
-            },
-            'songs': {
-                'list_create': reverse_lazy('song-list-create-api'),
-                'detail': reverse_lazy('song-detail-api', kwargs={'pk': 1}).replace('/1/', '/<int:pk>/')
-            },
-            'tracklist': {
-                'list_create': reverse_lazy('tracklist-list-create-api'),
-                'detail': reverse_lazy('tracklist-detail-api', kwargs={'pk': 1}).replace('/1/', '/<int:pk>/')
-            }
-        }
-        return Response(data)
