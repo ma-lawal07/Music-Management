@@ -1,6 +1,6 @@
 from django.test import TestCase, Client
 from django.urls import reverse
-from django.contrib.auth.models import User, Group
+from django.contrib.auth.models import Group
 from .models import Albums, Songs, MusicManagerUser
 
 class BaseTestCase(TestCase):
@@ -67,7 +67,6 @@ class ViewsTestCase(BaseTestCase):
         response = self.client.get(reverse('album_delete', kwargs={'pk': self.album.pk}))
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'album_confirm_delete.html')
-
 
 class APITestCase(BaseTestCase):
 
