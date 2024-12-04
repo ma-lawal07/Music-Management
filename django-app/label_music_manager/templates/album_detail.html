@@ -5,28 +5,36 @@
     <title>{{ object.title }} - Album Details</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
 <body>
-    <header>
-        <a href="{% url 'login' %}" class="login-button">Login</a>
+    <header class="d-flex justify-content-end p-3 bg-light border-bottom">
     </header>
-    <div class="content-container">
-        <div class="album-info-container">
-            <h1>{{ object.title }} by {{ object.artist }}</h1>
-            <img src="{{ object.cover_image.url }}" alt="{{ object.title }} cover" class="album-cover">
-            <p><strong>Description:</strong> {{ short_description }}</p>
-            <p><strong>Price:</strong> £{{ object.price }} for {{ object.get_format_display }}</p>
-            <p><strong>Release Year:</strong> {{ release_year }}</p>
-            <p><strong>Total Playtime:</strong> {{ total_playtime }} seconds</p>
+    <div class="container mt-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h1 class="card-title">{{ object.title }} by {{ object.artist }}</h1>
+                <img src="{% get_media_prefix %}{{ object.cover_image }}" alt="{{ object.title }} cover" class="img-fluid mb-3">
+                <p><strong>Description:</strong> {{ short_description }}</p>
+                <p><strong>Price:</strong> £{{ object.price }} for {{ object.get_format_display }}</p>
+                <p><strong>Release Year:</strong> {{ release_year }}</p>
+                <p><strong>Total Playtime:</strong> {{ total_playtime }} seconds</p>
+            </div>
         </div>
-        <div class="tracklist-container">
-            <h2>Tracklist</h2>
-            <ol>
-                {% for track in tracklist %}
-                    <li>{{ track.title }} - {{ track.length }} seconds</li>
-                {% endfor %}
-            </ol>
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">Tracklist</h2>
+                <ol class="list-group list-group-flush">
+                    {% for track in tracklist %}
+                        <li class="list-group-item">{{ track.title }} - {{ track.length }} seconds</li>
+                    {% endfor %}
+                </ol>
+            </div>
         </div>
     </div>
+    <footer class="text-center mt-5">MyMusicMaestro 2024</footer>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>

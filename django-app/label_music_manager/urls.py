@@ -1,8 +1,7 @@
 # Use this file to specify your subapp's routes
 
 from django.urls import path
-from .views import CustomLoginView
-from django.contrib.auth.views import LogoutView
+from .views import CustomLoginView, CustomLogoutView
 from .views import (
     AlbumListView,
     AlbumDetailView,
@@ -16,7 +15,8 @@ from .views import (
     SongDetailAPIView,
     AlbumTrackListView,
     AlbumTrackDetailAPIView,
-    ListApiEndpoints
+    ListApiEndpoints,
+    RegisterView
 )
 
 urlpatterns = [
@@ -25,7 +25,8 @@ urlpatterns = [
     path('api/albums/<int:pk>/', AlbumDetailAPIView.as_view(), name='album-detail-api'),
     path('', HomePageView.as_view(), name='home'),
     path('accounts/login/', CustomLoginView.as_view(), name='login'),
-    path('accounts/logout/', LogoutView.as_view(), name='logout'),
+    path('accounts/logout/', CustomLogoutView.as_view(), name='logout'),
+    path('accounts/register/', RegisterView.as_view(), name='register'),
     path('albums/', AlbumListView.as_view(), name='album_list'),
     path('albums/<int:pk>/', AlbumDetailView.as_view(), name='album_detail'),
     path('albums/new/', AlbumCreateView.as_view(), name='album_create'),

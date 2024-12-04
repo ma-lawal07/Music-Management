@@ -3,13 +3,10 @@
  * this will be a page that will display a list of albums
  */
 
-// src/api/api.js
-
-// src/components/AlbumList.js
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchAlbums } from '../api/Api';
-import './AlbumList.css'; // Import your CSS file
+import 'bootstrap/dist/css/bootstrap.min.css'; // Import Bootstrap CSS
 
 const AlbumList = () => {
     const [albums, setAlbums] = useState([]);
@@ -29,27 +26,29 @@ const AlbumList = () => {
     }, []);
 
     if (error) {
-        return <div className="error">Error: {error}</div>;
+        return <div className="alert alert-danger">Error: {error}</div>;
     }
 
     return (
-        <div>
-            <h1>Albums</h1>
-            <ul className="album-list">
+        <div className="container mt-5">
+            <h1 className="my-4">Albums</h1>
+            <div className="row">
                 {albums.map(album => (
-                    <li key={album.id} className="album-info">
-                        <img src={album.cover_image} alt={`${album.title} cover`} />
-                        <div className="album-details">
-                            <Link to={`/Album/${album.id}`} className="title">{album.title}</Link>
-                            <div className="artist">by {album.artist}</div>
-                            <div className="additional-info">
-                                <div className="price">£{album.price}</div>
-                                <div className="year">{album.release_date.split('-')[0]}</div>
+                    <div key={album.id} className="col-md-4 mb-4">
+                        <div className="card h-100">
+                            <img src={album.cover_image} className="card-img-top" alt={`${album.title} cover`} />
+                            <div className="card-body text-center">
+                                <Link to={`/Album/${album.id}`} className="card-title h5 text-primary">{album.title}</Link>
+                                <div className="card-text text-muted">by {album.artist}</div>
+                                <div className="d-flex justify-content-between mt-3">
+                                    <div className="text-dark font-weight-bold">£{album.price}</div>
+                                    <div className="text-secondary">{album.release_date.split('-')[0]}</div>
+                                </div>
                             </div>
                         </div>
-                    </li>
+                    </div>
                 ))}
-            </ul>
+            </div>
         </div>
     );
 };

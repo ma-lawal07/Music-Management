@@ -10,13 +10,16 @@ from .models import Albums, Songs, MusicManagerUser, AlbumTrackList
 from django.utils.translation import gettext as _
 from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpResponseForbidden
+from django.contrib.auth import login, authenticate
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.views import LoginView
+from django.contrib.auth.views import LoginView, LogoutView
+from django.shortcuts import render, redirect
 from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .serializers import AlbumSerializer, SongSerializer, AlbumTrackListSerializer
 from rest_framework.permissions import AllowAny
+from .forms import UserRegistrationForm
 
 class HomePageView(LoginRequiredMixin, generic.ListView):
     model = Albums
@@ -42,6 +45,7 @@ class AlbumListView(LoginRequiredMixin, generic.ListView):
             return Albums.objects.filter(artist=user_display_name)
         else:
             return Albums.objects.all()
+
 
 class AlbumDetailView(LoginRequiredMixin, generic.DetailView):
     model = Albums
@@ -70,12 +74,14 @@ class AlbumCreateView(LoginRequiredMixin, SuccessMessageMixin, generic.edit.Crea
         return super().form_valid(form)
 
     def get_success_url(self):
-        return reverse_lazy('album-update', kwargs={'pk': self.object.pk})
+        return reverse_lazy('')
+
+
 
 class AlbumUpdateView(LoginRequiredMixin, SuccessMessageMixin, generic.edit.UpdateView):
     model = Albums
     fields = '__all__' # Specify your fields here
-    template_name = 'album_form.html' # Specify your template name here
+    template_name = 'album_update.html' # Specify your template name here
     success_message = _('Album updated successfully.')
 
     def dispatch(self, request, *args, **kwargs):
@@ -92,8 +98,12 @@ class AlbumUpdateView(LoginRequiredMixin, SuccessMessageMixin, generic.edit.Upda
 
         return super().dispatch(request, *args, **kwargs)
 
+    def form_valid(self, form): # Save the object
+        self.object = form.save()
+        return super().form_valid(form)
+
     def get_success_url(self):
-       return reverse_lazy('album-update', kwargs={'pk': self.object.pk})
+       return reverse_lazy('album_list')
 
 class AlbumDeleteView(LoginRequiredMixin, generic.edit.DeleteView):
     model = Albums
@@ -127,6 +137,24 @@ class AlbumDeleteView(LoginRequiredMixin, generic.edit.DeleteView):
 class CustomLoginView(LoginView):
     template_name = 'registration/login.html'
 
+    def form_invalid(self, form):
+        messages.error(self.request, 'Invalid username or password.')
+        return super().form_invalid(form)
+
+    def get_success_url(self):
+        user = self.request.user
+        if user.permission == MusicManagerUser.ARTIST:
+            return reverse_lazy('album_list')
+        else:
+            return reverse_lazy('home')
+
+class CustomLogoutView(LogoutView):
+    template_name = 'logout.html'
+    next_page = reverse_lazy('login')
+
+    def get(self, request, *args, **kwargs):
+        return self.post(request, *args, **kwargs)
+
 class AlbumListCreateAPIView(generics.ListCreateAPIView):
     queryset = Albums.objects.all()
     serializer_class = AlbumSerializer
@@ -155,6 +183,30 @@ class AlbumTrackListView(generics.ListCreateAPIView):
 class AlbumTrackDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = AlbumTrackList.objects.all()
     serializer_class = AlbumTrackListSerializer
+
+class RegisterView(generic.CreateView):
+    model = MusicManagerUser
+    form_class = UserRegistrationForm
+    template_name = 'registration/register.html'
+    success_url = reverse_lazy('login')
+
+    def form_valid(self, form):
+        user = form.save()
+        login(self.request, user)
+        return redirect(self.success_url)
+
+    def get(self, request):
+         form = UserRegistrationForm()
+         return render(request, 'registration/register.html', {'form': form})
+
+    def post(self, request):
+        form = UserRegistrationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('home') # Redirect to a desired page after registration
+        return render(request, 'registration/register.html', {'form': form})
+
 
 class ListApiEndpoints(APIView):
     permission_classes = [AllowAny]

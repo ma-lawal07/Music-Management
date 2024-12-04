@@ -5,22 +5,30 @@
     <title>Delete Album Confirmation</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
 <body>
-    <header>
-        <div class="user-info">
-            <span>Jenny L (employee-editor)</span>
-            <a href="{% url 'logout' %}" class="logout-button">Logout</a>
+    <header class="mb-4">
+        <div class="d-flex justify-content-between align-items-center p-3 bg-light border-bottom">
+            <div class="user-info">
+                <span>Jenny L (employee-editor)</span>
+            </div>
+            <a href="{% url 'logout' %}" class="btn btn-outline-secondary">Logout</a>
         </div>
     </header>
-    <div class="confirm-delete-container">
-        <h1>Do you really want to delete the album?</h1>
-        <form method="post">
-            {% csrf_token %}
-            <button type="submit" class="btn-delete">Delete {{ album.title }}</button>
-            <a href="{% url 'album_detail' album.pk %}" class="btn-cancel">Cancel</a>
-        </form>
+    <div class="container">
+        <div class="card mx-auto mt-5 p-4" style="max-width: 500px;">
+            <h1 class="card-title text-center">Do you really want to delete the album?</h1>
+            <form method="post" class="text-center">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger mt-3">Delete {{ album.title }}</button>
+                <a href="{% url 'album_detail' album.pk %}" class="btn btn-primary mt-3">Cancel</a>
+            </form>
+        </div>
     </div>
-    <footer>MyMusicMaestro 2024</footer>
+    <footer class="text-center mt-5">MyMusicMaestro 2024</footer>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>

@@ -32,7 +32,7 @@ class Albums(models.Model):
     price = models.DecimalField(max_digits=5, decimal_places=2, validators = [MinValueValidator(0.00), MaxValueValidator(999.99)])
     format = models.CharField(max_length=2, choices=FORMAT_CHOICES) # Format of the album
     release_date = models.DateField(validators=[validate_release_date]) # Release date of the album
-    slug = models.SlugField(null=False, unique=True) # Slug for the album URL
+    slug = models.SlugField(unique=True,null=False, editable=False) # Slug for the album URL
     tracks = models.ManyToManyField(Songs, through='AlbumTracklist') #Tracks in the album
 
 

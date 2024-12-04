@@ -5,36 +5,50 @@
     <title>My Albums</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
 <body>
-    <h1>My Albums</h1>
-    {% for album in albums %}
-        <div class="album-container">
-            <div class="album-cover">
-                <img src="{{ album.cover_image }}" alt="{{ album.title }} cover">
-            </div>
-            <div class="album-details">
-                <h2>{{ album.title }}</h2>
-                <p>By: {{ album.artist }}</p>
-                <p>Price: £{{ album.price }} ({{ album.get_format_display }})</p>
-                <div class="action-buttons">
-                    <a href="{% url 'album_edit' album.pk %}" class="btn btn-edit">Edit album</a>
-                    <a href="{% url 'album_delete' album.pk %}" class="btn btn-delete">Delete album</a>
+    <form id="login-form" action="{% url 'login' %}" method="post" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <div class="container mt-5">
+        <h1 class="mb-4">My Albums</h1>
+        {% for album in albums %}
+            <div class="card mb-4">
+                <div class="row no-gutters">
+                    <div class="col-md-4">
+                        <img src="{% get_media_prefix %}{{ album.cover_image }}" class="card-img" alt="{{ album.title }} cover">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h5 class="card-title"><a href="{% url 'album_detail' album.pk %}">{{ album.title }}</a></h5>
+                            <p class="card-text">By: {{ album.artist }}</p>
+                            <p class="card-text">Price: £{{ album.price }} ({{ album.get_format_display }})</p>
+                            <div class="btn-group" role="group" aria-label="Album Actions">
+                                <a href="{% url 'album_edit' album.pk %}" class="btn btn-primary">Edit album</a>
+                                <a href="{% url 'album_delete' album.pk %}" class="btn btn-danger">Delete album</a>
+                            </div>
+                            <div class="mt-3">
+                                {% if album.tracks.count == 0 %}
+                                    <p>No songs added.</p>
+                                {% else %}
+                                    <ul class="list-group list-group-flush">
+                                        {% for track in album.tracks.all %}
+                                            <li class="list-group-item">{{ track.title }} - {{ track.length }} seconds</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="tracklist">
-                    {% if album.tracks.count == 0 %}
-                        <p>No songs added.</p>
-                    {% else %}
-                        <ul>
-                            {% for track in album.tracks.all %}
-                                <li>{{ track.title }} - {{ track.length }} seconds</li>
-                            {% endfor %}
-                        </ul>
-                    {% endif %}
-                </div>
             </div>
-        </div>
-    {% endfor %}
-    <footer>MyMusicMaestro 2024</footer>
+        {% endfor %}
+        <footer class="text-center mt-5">MyMusicMaestro 2024</footer>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>

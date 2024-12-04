@@ -2,59 +2,84 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{% if form.instance.pk %}Edit Album{% else %}Add Album{% endif %}</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Album</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
 <body>
-    <header>
-        <a href="{% url 'login' %}" class="login-button">Login</a>
-    </header>
-    <div class="form-container">
-        <h1>{% if form.instance.pk %}Edit Album{% else %}Add Album{% endif %}</h1>
-        <form method="post" enctype="multipart/form-data">
+    <div class="container mt-5">
+        <h1 class="mb-4">Create New Album</h1>
+        <form action="{% url 'album_create' %}" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
             {% csrf_token %}
+            {% load crispy_forms_tags %}
             <div class="form-group">
-                <label for="id_title">Title:</label>
-                {{ form.title }}
+                <label for="title"></label>
+                {{ form.title|as_crispy_field }}
+                <div class="invalid-feedback">Please enter the album title.</div>
             </div>
+
             <div class="form-group">
-                <label for="id_cover_image">Cover Image:</label>
-                {{ form.cover_image }}
+                <label for="cover_image"></label>
+                {{ form.cover_image|as_crispy_field }}
             </div>
+
             <div class="form-group">
-                <label for="id_description">Description:</label>
-                {{ form.description }}
+                <label for="description"></label>
+                {{ form.description|as_crispy_field }}
             </div>
+
             <div class="form-group">
-                <label for="id_artist">Artist:</label>
-                {{ form.artist }}
+                <label for="artist"></label>
+                {{ form.artist|as_crispy_field }}
+                <div class="invalid-feedback">Please enter the artist's name.</div>
             </div>
+
             <div class="form-group">
-                <label for="id_price">Price:</label>
-                {{ form.price }}
+                <label for="price"></label>
+                {{ form.price|as_crispy_field }}
+                <div class="invalid-feedback">Please enter the price.</div>
             </div>
+
             <div class="form-group">
-                <label for="id_format">Format:</label>
-                {{ form.format }}
+                <label for="format"></label>
+                {{ form.format|as_crispy_field }}
+                <div class="invalid-feedback">Please select the format.</div>
             </div>
+
             <div class="form-group">
-                <label for="id_release_date">Release Date:</label>
-                {{ form.release_date }}
+                <label for="release_date"></label>
+                {{ form.release_date|as_crispy_field }}
+                <div class="invalid-feedback">Please enter the release date.</div>
             </div>
-            {% if form.instance.pk %}
+
             <div class="form-group">
-                <label>Tracks:</label>
-                <ol>
-                    {% for track in form.instance.tracks.all %}
-                        <li>{{ track.title }} ({{ track.position }})</li>
-                    {% endfor %}
-                </ol>
+                <label for="tracks"></label>
+                {{ form.tracks|as_crispy_field }}
             </div>
-            {% endif %}
-            <button type="submit">Save</button>
+
+            <button type="submit" class="btn btn-primary">Save</button>
         </form>
     </div>
-    <footer>MyMusicMaestro 2024</footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        (function() {
+            'use strict';
+            window.addEventListener('load', function() {
+                var forms = document.getElementsByClassName('needs-validation');
+                var validation = Array.prototype.filter.call(forms, function(form) {
+                    form.addEventListener('submit', function(event) {
+                        if (form.checkValidity() === false) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+            }, false);
+        })();
+    </script>
 </body>
 </html>

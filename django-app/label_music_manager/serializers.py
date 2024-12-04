@@ -5,7 +5,8 @@ from .models import Songs, Albums, AlbumTrackList
 class AlbumSerializer(serializers.ModelSerializer):
     class Meta:
         model = Albums
-        fields = '__all__'
+        fields = [ # List all fields except 'slug'
+            'id', 'cover_image', 'title', 'description', 'artist', 'price', 'format', 'release_date', 'tracks']
 
 class SongSerializer(serializers.ModelSerializer):
     class Meta:
@@ -18,4 +19,3 @@ class AlbumTrackListSerializer(serializers.ModelSerializer):
         model = AlbumTrackList
         fields = ['song', 'album', 'position']
 
- 

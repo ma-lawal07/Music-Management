@@ -6,20 +6,38 @@
     <title>Home</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Album List</h1>
-        <ul>
+    <header class="d-flex justify-content-end p-3 bg-light border-bottom">
+        <form id="logout-form" action="{% url 'logout' %}" method="post" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Logout</button>
+        </form>
+    </header>
+    <div class="container mt-5">
+        <h1 class="mb-4">Album List</h1>
+        <div class="list-group">
             {% for album in albums %}
-            <li>
-                <h2>{{ album.title }}</h2>3
-                <p><strong>Artist:</strong> {{ album.artist }}</p>
-                <p><strong>Release Date:</strong> {{ album.release_date }}</p>
-                <p><strong>Description:</strong> {{ album.description }}</p>
-            </li>
+                <div class="list-group-item mb-3 p-3">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <img src="{{ album.cover_image }}" alt="{{ album.title }} cover" class="img-fluid">
+                        </div>
+                        <div class="col-md-8">
+                            <h2><a href="{% url 'album_detail' album.pk %}">{{ album.title }}</a></h2>
+                            <p><strong>Artist:</strong> {{ album.artist }}</p>
+                            <p><strong>Release Date:</strong> {{ album.release_date }}</p>
+                            <p><strong>Description:</strong> {{ album.description }}</p>
+                        </div>
+                    </div>
+                </div>
             {% endfor %}
-        </ul>
+        </div>
     </div>
+    <footer class="text-center mt-5">MyMusicMaestro 2024</footer>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>
